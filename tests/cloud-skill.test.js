@@ -104,6 +104,20 @@ test('--cek tidak mengubah apa pun; settings rusak tidak ditimpa; alamat tidak a
   assert.match(bad.stderr, /https/);
 });
 
+test('tanpa alamat: skrip berhenti dan meminta --url; repo publik tidak memuat alamat Funnel asli', async () => {
+  const s = path.join(dir, 'tanpa-url', 'settings.json');
+  const r = await run(['--settings', s], { DRAGON_ISLAND_TOKEN: GOOD });
+  assert.notEqual(r.status, 0);
+  assert.match(r.stderr, /--url/);
+  assert.ok(!fs.existsSync(s), 'tanpa alamat tidak ada berkas yang ditulis');
+  const env = await run(['--cek', '--settings', s], { DRAGON_ISLAND_TOKEN: GOOD, DRAGON_ISLAND_URL: base });
+  assert.equal(env.status, 0, env.stdout + env.stderr);
+  const setup = fs.readFileSync(path.join(ROOT, 'scripts', 'cloud-setup-script.sh'), 'utf8');
+  for (const t of [setup, fs.readFileSync(SCRIPT, 'utf8')]) {
+    for (const m of t.matchAll(/https:\/\/([a-z0-9-]+)\.([a-z0-9-]+)\.ts\.net/g)) assert.equal(m[1] + '.' + m[2], 'nama-laptop.tailnet');
+  }
+});
+
 test('SKILL.md satu berkas: skrip tertanam identik dengan sumber, tanpa rujukan ke folder skill, dan bisa dijalankan', async () => {
   const gen = await new Promise((resolve) => execFile('python3', ['-I', path.join(ROOT, 'tools', 'make_skill_single.py')], { encoding: 'utf8' }, (e, o, er) => resolve({ ok: !e, out: o + er })));
   assert.ok(gen.ok, gen.out);
