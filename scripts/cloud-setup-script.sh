@@ -1,8 +1,10 @@
 # Dragon Dynamic Island: kirim kabar sesi cloud ke laptop. Hook command + curl (curl lewat proxy jaringan cloud;
 # hook bertipe http tidak). Token dari variabel environment DRAGON_ISLAND_TOKEN; tanpa token, hook diam.
+# Ganti alamat contoh di bawah dengan alamat Funnel laptop Anda. Tombol "Salin setup script" di panel Cloud
+# sudah mengisinya; repo publik ini sengaja hanya memuat contoh.
 python3 - <<'PY'
 import json, os
-URL = "https://dlegiongo.taile2fcaa.ts.net/dragon-island/hook"
+URL = "https://nama-laptop.tailnet.ts.net/dragon-island/hook"
 p = os.path.expanduser("~/.claude/settings.json")
 os.makedirs(os.path.dirname(p), exist_ok=True)
 try:

@@ -21,7 +21,8 @@ cloud, hook `http` tidak lewat proxy jaringan dan memunculkan "hook error".
    dan terlihat di riwayat percakapan; token ini hanya bisa mengirim kabar sesi, tidak bisa membaca apa pun dari
    laptop. Lalu jalankan: `python3 scripts/pasang_hook.py --token <TOKEN>`.
    Jangan menyalin token ke berkas lain, commit, atau pesan balasan.
-4. **Alamat Funnel lain?** Tambahkan `--url https://nama-laptop.tailnet.ts.net` (atau set `DRAGON_ISLAND_URL`).
+4. **Alamat Funnel.** Skrip memakai variabel `DRAGON_ISLAND_URL`. Bila tidak ada, skrip berhenti dan meminta alamat:
+   tanyakan alamat Funnel ke pengguna (panel Cloud di pulau) dan tambahkan `--url https://nama-laptop.tailnet.ts.net`.
 5. **Laporkan** hasil pemeriksaan koneksi dari skrip, apa adanya:
    - `ok` → beri tahu pengguna: kirim satu pesan lagi, sesi akan muncul di pulau.
    - `token` → token salah; minta salin ulang dari panel Cloud.

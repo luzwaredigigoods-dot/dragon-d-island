@@ -12,12 +12,14 @@ Mode token:
                    dan tidak punya variabel itu). Token cloud hanya bisa mengirim kabar sesi.
 Token tidak pernah dicetak.
 
+Alamat Funnel diambil dari --url atau variabel DRAGON_ISLAND_URL (tidak ada alamat bawaan).
+
   python3 pasang_hook.py [--url https://nama-laptop.tailnet.ts.net] [--token TOKEN] [--settings PATH]
   python3 pasang_hook.py --cek      # hanya memeriksa koneksi, tanpa mengubah apa pun
 """
 import argparse, json, os, subprocess, sys
 
-DEFAULT_URL = os.environ.get("DRAGON_ISLAND_URL", "https://dlegiongo.taile2fcaa.ts.net")
+DEFAULT_URL = os.environ.get("DRAGON_ISLAND_URL", "")
 EVENTS = ["SessionStart", "UserPromptSubmit", "PostToolUse", "PermissionRequest", "Notification", "Stop", "StopFailure", "SessionEnd"]
 
 
@@ -85,6 +87,9 @@ def main():
     ap.add_argument("--cek", action="store_true", help="hanya periksa koneksi")
     a = ap.parse_args()
     url = a.url.rstrip("/")
+    if not url:
+        sys.exit("Alamat Funnel belum diisi: jalankan dengan --url https://nama-laptop.tailnet.ts.net "
+                 "(lihat panel Cloud di pulau) atau isi variabel DRAGON_ISLAND_URL.")
     if not (url.startswith("https://") or url.startswith("http://127.0.0.1") or url.startswith("http://localhost")):
         sys.exit("Alamat harus berbentuk https://nama-host (alamat Funnel).")
     token = a.token or os.environ.get("DRAGON_ISLAND_TOKEN", "")
